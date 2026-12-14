@@ -23,6 +23,14 @@
   --text:#f6f6f7;--muted:#a3a3ab;--dim:#70707a;
   --red:#ff2a4d;--crimson:#d6004f;--red-soft:rgba(255,42,77,.12);--red-line:rgba(255,42,77,.4);
   --grad:linear-gradient(100deg,#ff2d3d 0%,#e8134b 50%,#d6004f 100%);
+  --g-blue:linear-gradient(160deg,#5ad7ff 0%,#4a8bff 55%,#5d6bff 100%);
+  --g-orange:linear-gradient(160deg,#ffc25a,#ff7a3d 60%,#ff5a3d);
+  --g-green:linear-gradient(160deg,#4cf08f,#15bf5c 60%,#0f9e4b);
+  --g-red:linear-gradient(160deg,#ff6b7f,#ff2a4d 55%,#d6004f);
+  --g-purple:linear-gradient(160deg,#c6a3ff,#8a63ff 60%,#6a4dff);
+  --g-teal:linear-gradient(160deg,#5ff2e0,#17c3b2 60%,#0e9a8d);
+  --g-pink:linear-gradient(160deg,#ff9ad5,#ff5a8a 55%,#e8134b);
+  --g-gold:linear-gradient(160deg,#ffe08a,#ffb020 55%,#ff8a1f);
   --green:#22c55e;--radius:22px;--ease:cubic-bezier(.2,.7,.2,1);
   --font:'Inter',system-ui,-apple-system,'Segoe UI',Roboto,Helvetica,Arial,sans-serif;
   color-scheme:dark;
@@ -86,6 +94,15 @@ ul{list-style:none}
 .card>*{position:relative;z-index:1}
 .tilt{--lift:0px;transform:perspective(900px) rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg)) translateY(var(--lift));transition:transform .5s var(--ease),border-color .3s,box-shadow .45s}
 .tilt:hover{--lift:-6px}
+
+/* fancy cards: glossy surface and a gradient ring on hover */
+.fx{border-radius:28px;background:linear-gradient(180deg,#1a1a1f 0%,#111114 55%,#0c0c0e 100%);box-shadow:inset 0 1px 0 rgba(255,255,255,.06),0 20px 44px -24px rgba(0,0,0,.9)}
+.fx::after{content:"";position:absolute;inset:0;border-radius:inherit;padding:1.5px;background:linear-gradient(160deg,#ffb020,#ff6a1f 40%,#ff2a4d 75%,#d6004f);-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude;opacity:0;transition:opacity .4s;pointer-events:none;z-index:2}
+.fx:hover::after{opacity:1}
+.fx:hover{border-color:transparent;box-shadow:inset 0 1px 0 rgba(255,255,255,.06),0 30px 60px -24px rgba(255,70,30,.5)}
+.gloss{display:grid;place-items:center;flex:none;color:#fff;background:var(--cg,var(--grad));box-shadow:inset 0 -4px 0 rgba(0,0,0,.18),inset 0 2px 0 rgba(255,255,255,.3),0 14px 30px -12px var(--cs,rgba(255,42,77,.7))}
+.count{margin-left:auto;padding:5px 12px;border-radius:999px;background:rgba(255,255,255,.05);border:1px solid var(--line);color:var(--muted);font-size:12.5px;font-weight:700;white-space:nowrap}
+
 .btn{display:inline-flex;align-items:center;gap:10px;padding:14px 24px;border-radius:999px;font-weight:700;font-size:15px;transition:transform .25s var(--ease),box-shadow .25s,background .25s,border-color .25s}
 .btn:active{transform:scale(.96)!important}
 .btn-primary{background:var(--grad);box-shadow:0 12px 34px rgba(255,42,77,.32)}
@@ -123,7 +140,6 @@ h1 .typed-line{display:block;min-height:1.05em}
 .showcase{border:1px dashed rgba(255,255,255,.17);border-radius:28px;padding:18px;background:linear-gradient(180deg,rgba(255,255,255,.04),rgba(255,255,255,.01));animation:fadeUp 1s .3s var(--ease) backwards}
 .show-head{display:flex;justify-content:space-between;align-items:center;gap:12px;margin:2px 4px 14px}
 .show-head h3{font-size:15px;font-weight:700}
-.show-head .live{display:flex;align-items:center;gap:8px;color:var(--muted);font-size:12.5px;font-weight:500}
 .show-frame{position:relative;display:block;width:100%;aspect-ratio:1/1;border-radius:20px;overflow:hidden;border:1px solid var(--line);background:#09090a;cursor:zoom-in;box-shadow:0 24px 60px rgba(0,0,0,.5)}
 .slide{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transform:scale(1.04);transition:opacity 1s ease,transform 5s linear}
 .slide.on{opacity:1;transform:scale(1.1)}
@@ -173,14 +189,22 @@ h1 .typed-line{display:block;min-height:1.05em}
 .facts{padding:10px 24px}
 .fact{display:flex;gap:14px;padding:16px 0;align-items:flex-start}
 .fact+.fact{border-top:1px solid var(--line)}
-.fact .ico,.row .ico{width:38px;height:38px;border-radius:11px;background:var(--red-soft);color:var(--red);display:grid;place-items:center;flex:none}
+.fact .ico{width:38px;height:38px;border-radius:11px;background:var(--red-soft);color:var(--red);display:grid;place-items:center;flex:none}
 .fact small{display:block;color:var(--dim);font-size:12.5px;font-weight:600;letter-spacing:.04em;text-transform:uppercase}
 .fact span{font-size:15px;font-weight:500;line-height:1.4}
 .cap-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:18px;margin-top:40px}
-.cap{padding:28px}
-.cap .ico{width:46px;height:46px;border-radius:14px;background:var(--grad);display:grid;place-items:center;margin-bottom:18px;box-shadow:0 10px 26px rgba(255,42,77,.3)}
-.cap h3{font-size:20px;font-weight:800;letter-spacing:-.02em;margin-bottom:8px}
+.cap{padding:30px;display:flex;flex-direction:column}
+.cap .cap-num{position:absolute;top:16px;right:24px;font-size:72px;font-weight:900;letter-spacing:-.06em;line-height:1;background:linear-gradient(180deg,rgba(255,255,255,.1),rgba(255,255,255,0) 85%);-webkit-background-clip:text;background-clip:text;color:transparent;transition:transform .6s var(--ease);pointer-events:none}
+.cap:hover .cap-num{transform:translateY(-4px) scale(1.06)}
+.cap .ico{width:56px;height:56px;border-radius:18px;margin-bottom:20px;transition:transform .5s var(--ease)}
+.cap .ico .i{width:26px;height:26px}
+.cap:hover .ico{transform:rotate(-8deg) scale(1.08)}
+.cap h3{font-size:21px;font-weight:800;letter-spacing:-.025em;margin-bottom:10px}
 .cap p{color:var(--muted);font-size:15.5px}
+.cap-chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:auto;padding-top:20px}
+.cap-chips span{padding:5px 12px;border-radius:999px;border:1px solid var(--line);background:rgba(255,255,255,.04);color:#dcdce0;font-size:12.5px;font-weight:600}
+.cap .cap-line{position:absolute;left:0;bottom:0;height:3px;width:0;background:var(--cg);transition:width .7s var(--ease)}
+.cap:hover .cap-line{width:100%}
 
 /* experience */
 .timeline{position:relative;display:grid;gap:22px;padding-left:36px}
@@ -203,21 +227,18 @@ h1 .typed-line{display:block;min-height:1.05em}
 .prow{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(236px,calc((100% - 54px) / 4.3));gap:18px;overflow-x:auto;overscroll-behavior-x:contain;scroll-snap-type:x mandatory;scroll-padding-inline:6px;padding:16px 6px 26px;margin:-16px -6px 0;scrollbar-width:none}
 .prow::-webkit-scrollbar{display:none}
 .pitem{display:flex;flex-direction:column;align-items:center;scroll-snap-align:start;min-width:0}
-.pcard{position:relative;width:100%;flex:1;display:flex;flex-direction:column;align-items:stretch;text-align:center;gap:14px;padding:14px 14px 18px;border-radius:30px;border:1px solid var(--line);background:linear-gradient(180deg,#1c1c21 0%,#101013 60%,#0b0b0d 100%);box-shadow:inset 0 1px 0 rgba(255,255,255,.07),0 18px 40px -18px rgba(0,0,0,.8)}
+.pcard{position:relative;width:100%;flex:1;display:flex;flex-direction:column;align-items:stretch;text-align:center;gap:14px;padding:12px 12px 18px;border-radius:30px;border:1px solid var(--line);background:linear-gradient(180deg,#1c1c21 0%,#101013 60%,#0b0b0d 100%);box-shadow:inset 0 1px 0 rgba(255,255,255,.07),0 18px 40px -18px rgba(0,0,0,.8)}
 .pcard::before{content:"";position:absolute;inset:-1px;border-radius:inherit;padding:2px;background:linear-gradient(180deg,#ffb020 0%,#ff6a1f 45%,#ff2a4d 100%);-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude;opacity:0;transition:opacity .35s;pointer-events:none}
 .pcard:hover::before,.pcard.on::before,.pcard:focus-visible::before{opacity:1}
 .pcard:hover,.pcard.on{box-shadow:0 5px 0 0 #ff3a1f,0 26px 54px -16px rgba(255,70,30,.6),inset 0 1px 0 rgba(255,255,255,.07)}
 .pcard.on{--lift:-8px}
-.ptile{position:relative;display:grid;place-items:center;aspect-ratio:4/3;border-radius:22px;overflow:hidden;background:var(--tg);box-shadow:inset 0 -6px 0 rgba(0,0,0,.16),inset 0 2px 0 rgba(255,255,255,.35)}
-.ptile::after{content:"";position:absolute;inset:0;background:linear-gradient(115deg,transparent 35%,rgba(255,255,255,.4) 48%,transparent 62%);transform:translateX(-120%);transition:transform .9s var(--ease)}
+.ptile{position:relative;display:block;aspect-ratio:16/10;border-radius:20px;overflow:hidden;background:#09090a;border:1px solid var(--line);box-shadow:0 12px 26px -14px rgba(0,0,0,.9)}
+.ptile::before{content:"";position:absolute;left:0;right:0;top:0;height:3px;background:var(--tg);z-index:2}
+.ptile::after{content:"";position:absolute;inset:0;z-index:1;background:linear-gradient(115deg,transparent 35%,rgba(255,255,255,.3) 48%,transparent 62%);transform:translateX(-120%);transition:transform .9s var(--ease)}
 .pcard:hover .ptile::after,.pcard.on .ptile::after{transform:translateX(120%)}
-.ptile b{font-size:clamp(38px,3.6vw,48px);font-weight:900;letter-spacing:-.05em;line-height:1;color:#fff;text-shadow:0 4px 0 rgba(0,0,0,.16);transition:transform .5s var(--ease)}
-.pcard:hover .ptile b,.pcard.on .ptile b{transform:scale(1.07)}
-.ptag{position:absolute;top:12px;left:12px;padding:4px 10px;border-radius:999px;background:rgba(0,0,0,.22);font-size:11px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:#fff}
-.pico{position:absolute;right:12px;bottom:12px;width:48px;height:48px;border-radius:15px;display:grid;place-items:center;background:rgba(255,255,255,.24);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);color:#fff;transform:rotate(-10deg);transition:transform .55s var(--ease)}
-.pico .i{width:24px;height:24px}
-.pcard:hover .pico,.pcard.on .pico{transform:rotate(8deg) scale(1.12)}
-.pbody{display:flex;flex-direction:column;gap:6px;padding:0 4px}
+.ptile img{width:100%;height:100%;object-fit:cover;object-position:top left;transition:transform .8s var(--ease)}
+.pcard:hover .ptile img,.pcard.on .ptile img{transform:scale(1.06)}
+.pbody{display:flex;flex-direction:column;gap:6px;padding:0 6px}
 .pbody b{font-size:16px;font-weight:800;letter-spacing:-.02em;line-height:1.3;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
 .pbody small{color:var(--muted);font-size:13.5px;line-height:1.5}
 .phint{margin-top:auto;display:inline-flex;align-items:center;justify-content:center;gap:6px;color:var(--dim);font-size:12.5px;font-weight:600;transition:color .3s}
@@ -256,17 +277,25 @@ h1 .typed-line{display:block;min-height:1.05em}
 .zoom .i{width:15px;height:15px}
 .shot:hover .zoom,.shot:focus-visible .zoom{opacity:1;transform:none}
 
-/* lists */
+/* leadership and honours lists */
 .two{display:grid;grid-template-columns:1fr 1fr;gap:22px}
 .two>*{min-width:0}
 .list-card{padding:28px}
-.list-card h3{font-size:20px;font-weight:800;letter-spacing:-.02em;margin-bottom:12px;display:flex;align-items:center;gap:10px}
-.list-card h3 .i{color:var(--red)}
-.row{display:flex;gap:14px;padding:14px 0;align-items:flex-start}
-.row+.row{border-top:1px solid var(--line)}
+.list-head{display:flex;align-items:center;gap:14px;margin-bottom:18px}
+.list-head .gloss{width:48px;height:48px;border-radius:15px}
+.list-head .gloss .i{width:22px;height:22px}
+.list-head h3{font-size:20px;font-weight:800;letter-spacing:-.02em;line-height:1.2}
+.rows{display:grid;gap:8px}
+.row{position:relative;display:flex;gap:14px;padding:14px 16px;align-items:flex-start;border-radius:18px;border:1px solid transparent;background:rgba(255,255,255,.025);transition:background .3s,border-color .3s,transform .4s var(--ease)}
+.row::before{content:"";position:absolute;left:0;top:14px;bottom:14px;width:3px;border-radius:3px;background:var(--cg,var(--grad));transform:scaleY(0);transition:transform .4s var(--ease)}
+.row:hover{background:rgba(255,42,77,.07);border-color:var(--red-line);transform:translateX(6px)}
+.row:hover::before{transform:scaleY(1)}
+.row .gloss{width:40px;height:40px;border-radius:13px;transition:transform .5s var(--ease)}
+.row .gloss .i{width:19px;height:19px}
+.row:hover .gloss{transform:rotate(-8deg) scale(1.08)}
 .row strong{display:block;font-weight:700;font-size:15px;line-height:1.4}
 .row small{display:block;color:var(--muted);font-size:13.5px;line-height:1.45}
-.row em{display:block;font-style:normal;color:var(--dim);font-size:12.5px;margin-top:2px}
+.row em{display:inline-flex;margin-top:7px;padding:3px 10px;border-radius:999px;background:rgba(255,255,255,.05);border:1px solid var(--line);font-style:normal;color:var(--muted);font-size:12px;font-weight:600}
 .research-left{padding:30px}
 .research-left h3{font-size:22px;font-weight:800;letter-spacing:-.025em}
 .research-left>p{color:var(--muted);margin:4px 0 16px}
@@ -279,11 +308,16 @@ h1 .typed-line{display:block;min-height:1.05em}
 .filter[aria-pressed="true"]{background:var(--grad);color:#fff;border-color:transparent}
 .skill-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:18px}
 .skill-grid.single{grid-template-columns:1fr}
-.skill-card{padding:26px}
+.skill-card{padding:28px}
 .skill-card[hidden]{display:none}
-.skill-card h3{font-size:18px;font-weight:800;letter-spacing:-.02em;margin-bottom:16px;display:flex;align-items:center;gap:10px}
-.skill-card h3 .i{color:var(--red)}
-.skill-card .tags .tag{background:rgba(255,255,255,.05);color:#e2e2e6;font-weight:500;font-size:13.5px;padding:7px 14px;animation:fadeUp .5s var(--ease) backwards;animation-delay:calc(var(--n) * 22ms)}
+.skill-head{display:flex;align-items:center;gap:14px;margin-bottom:20px}
+.skill-head .gloss{width:48px;height:48px;border-radius:15px;transition:transform .5s var(--ease)}
+.skill-head .gloss .i{width:22px;height:22px}
+.skill-card:hover .skill-head .gloss{transform:rotate(-8deg) scale(1.08)}
+.skill-head h3{font-size:19px;font-weight:800;letter-spacing:-.02em;line-height:1.25}
+.skill-card .tags .tag{display:inline-flex;align-items:center;gap:8px;background:rgba(255,255,255,.04);border:1px solid var(--line);color:#e2e2e6;font-weight:500;font-size:13.5px;padding:7px 14px;transition:border-color .25s,background .25s,color .25s,transform .3s var(--ease);animation:fadeUp .5s var(--ease) backwards;animation-delay:calc(var(--n) * 22ms)}
+.skill-card .tags .tag::before{content:"";width:6px;height:6px;border-radius:50%;background:var(--cg);flex:none}
+.skill-card .tags .tag:hover{border-color:var(--red-line);background:var(--red-soft);color:#fff;transform:translateY(-2px)}
 
 /* education */
 .edu-grid{display:grid;grid-template-columns:1.25fr 1fr 1fr;gap:18px}
@@ -417,6 +451,8 @@ body{min-height:100vh;min-height:100dvh}
   .flow{padding:16px;border-radius:22px}
   .flow.standalone{margin-top:32px}
   .cap,.list-card,.skill-card{padding:22px}
+  .cap .cap-num{font-size:56px}
+  .list-card .row{padding:12px}
   .prow{grid-auto-columns:min(270px,76vw)}
   .pd{border-radius:22px}
   .pd-head{padding-right:40px}
@@ -449,7 +485,7 @@ body{min-height:100vh;min-height:100dvh}
 }
 @media (hover:none){
   .zoom{opacity:1;transform:none}
-  .btn-primary:hover,.btn-ghost:hover,.cc:hover,.clip:hover,.shot:hover,.node:hover{transform:none}
+  .btn-primary:hover,.btn-ghost:hover,.cc:hover,.clip:hover,.shot:hover,.node:hover,.row:hover{transform:none}
   .copy{width:44px;height:44px}
 }
 
@@ -469,9 +505,9 @@ body{min-height:100vh;min-height:100dvh}
 <symbol id="i-x" viewBox="0 0 24 24"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></symbol>
 <symbol id="i-menu" viewBox="0 0 24 24"><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="18" x2="21" y2="18"/></symbol>
 <symbol id="i-mail" viewBox="0 0 24 24"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></symbol>
-<symbol id="i-phone" viewBox="0 0 24 24"><path d="M22 16.920v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.790 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></symbol>
+<symbol id="i-phone" viewBox="0 0 24 24"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></symbol>
 <symbol id="i-linkedin" viewBox="0 0 24 24"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"/><rect x="2" y="9" width="4" height="12"/><circle cx="4" cy="4" r="2"/></symbol>
-<symbol id="i-github" viewBox="0 0 24 24"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.440 7A3.37 3.37 0 0 0 9 18.13V22"/></symbol>
+<symbol id="i-github" viewBox="0 0 24 24"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"/></symbol>
 <symbol id="i-kaggle" viewBox="0 0 24 24"><path d="M7 3v18"/><path d="M7 14l9-11"/><path d="M10.5 12.5L17 21"/></symbol>
 <symbol id="i-pin" viewBox="0 0 24 24"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></symbol>
 <symbol id="i-copy" viewBox="0 0 24 24"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></symbol>
@@ -494,7 +530,7 @@ body{min-height:100vh;min-height:100dvh}
 <symbol id="i-flask" viewBox="0 0 24 24"><path d="M10 2v7.527a2 2 0 0 1-.211.896L4.72 20.55a1 1 0 0 0 .9 1.45h12.76a1 1 0 0 0 .9-1.45l-5.069-10.127A2 2 0 0 1 14 9.527V2"/><path d="M8.5 2h7"/><path d="M7 16h10"/></symbol>
 <symbol id="i-file" viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></symbol>
 <symbol id="i-cpu" viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16" rx="2"/><rect x="9" y="9" width="6" height="6"/><line x1="9" y1="1" x2="9" y2="4"/><line x1="15" y1="1" x2="15" y2="4"/><line x1="9" y1="20" x2="9" y2="23"/><line x1="15" y1="20" x2="15" y2="23"/><line x1="20" y1="9" x2="23" y2="9"/><line x1="20" y1="14" x2="23" y2="14"/><line x1="1" y1="9" x2="4" y2="9"/><line x1="1" y1="14" x2="4" y2="14"/></symbol>
-<symbol id="i-wrench" viewBox="0 0 24 24"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/></symbol>
+<symbol id="i-wrench" viewBox="0 0 24 24"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.910-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/></symbol>
 <symbol id="i-image" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></symbol>
 <symbol id="i-grid" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></symbol>
 <symbol id="i-target" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1"/></symbol>
@@ -573,13 +609,13 @@ body{min-height:100vh;min-height:100dvh}
       </div>
       <div class="flow-scroll">
         <ol class="flow-track">
-          <li class="node" style="--i:0;--ng:linear-gradient(160deg,#4cf08f,#15bf5c 60%,#0f9e4b)"><span class="ico"><svg class="i"><use href="#i-table"/></svg></span><span class="node-step">01</span><b>Google Sheets</b><small>Source data kept by content teams</small></li>
-          <li class="node" style="--i:1;--ng:linear-gradient(160deg,#5ad7ff,#4a8bff 55%,#5d6bff)"><span class="ico"><svg class="i"><use href="#i-code"/></svg></span><span class="node-step">02</span><b>Apps Script and Python</b><small>Cleaning, formatting and mapping</small></li>
-          <li class="node" style="--i:2;--ng:linear-gradient(160deg,#c6a3ff,#8a63ff 60%,#6a4dff)"><span class="ico"><svg class="i"><use href="#i-layers"/></svg></span><span class="node-step">03</span><b>Platform APIs</b><small>Live checks against the real platform</small></li>
-          <li class="node" style="--i:3;--ng:linear-gradient(160deg,#ffc25a,#ff7a3d 60%,#ff5a3d)"><span class="ico"><svg class="i"><use href="#i-grid"/></svg></span><span class="node-step">04</span><b>Enterprise Resource Planning</b><small>Resources, schedules and costs in one record</small></li>
-          <li class="node" style="--i:4;--ng:linear-gradient(160deg,#ff6b7f,#ff2a4d 55%,#d6004f)"><span class="ico"><svg class="i"><use href="#i-monitor"/></svg></span><span class="node-step">05</span><b>Dashboard</b><small>Coverage, gaps and review status</small></li>
-          <li class="node" style="--i:5;--ng:linear-gradient(160deg,#5ff2e0,#17c3b2 60%,#0e9a8d)"><span class="ico"><svg class="i"><use href="#i-chat"/></svg></span><span class="node-step">06</span><b>Google Chat report</b><small>Daily summary with a PDF snapshot</small></li>
-          <li class="node" style="--i:6;--ng:linear-gradient(160deg,#ff9ad5,#ff5a8a 55%,#e8134b)"><span class="ico"><svg class="i"><use href="#i-target"/></svg></span><span class="node-step">07</span><b>Product management</b><small>Priorities for HSC 27 and 28 OB, set from the data</small></li>
+          <li class="node" style="--i:0;--ng:var(--g-green)"><span class="ico"><svg class="i"><use href="#i-table"/></svg></span><span class="node-step">01</span><b>Google Sheets</b><small>Source data kept by content teams</small></li>
+          <li class="node" style="--i:1;--ng:var(--g-blue)"><span class="ico"><svg class="i"><use href="#i-code"/></svg></span><span class="node-step">02</span><b>Apps Script and Python</b><small>Cleaning, formatting and mapping</small></li>
+          <li class="node" style="--i:2;--ng:var(--g-purple)"><span class="ico"><svg class="i"><use href="#i-layers"/></svg></span><span class="node-step">03</span><b>Platform APIs</b><small>Live checks against the real platform</small></li>
+          <li class="node" style="--i:3;--ng:var(--g-orange)"><span class="ico"><svg class="i"><use href="#i-grid"/></svg></span><span class="node-step">04</span><b>Enterprise Resource Planning</b><small>Resources, schedules and costs in one record</small></li>
+          <li class="node" style="--i:4;--ng:var(--g-red)"><span class="ico"><svg class="i"><use href="#i-monitor"/></svg></span><span class="node-step">05</span><b>Dashboard</b><small>Coverage, gaps and review status</small></li>
+          <li class="node" style="--i:5;--ng:var(--g-teal)"><span class="ico"><svg class="i"><use href="#i-chat"/></svg></span><span class="node-step">06</span><b>Google Chat report</b><small>Daily summary with a PDF snapshot</small></li>
+          <li class="node" style="--i:6;--ng:var(--g-pink)"><span class="ico"><svg class="i"><use href="#i-target"/></svg></span><span class="node-step">07</span><b>Product management</b><small>Priorities for HSC 27 and 28 OB</small></li>
         </ol>
       </div>
     </aside>
@@ -605,10 +641,38 @@ body{min-height:100vh;min-height:100dvh}
       </aside>
     </div>
     <div class="cap-grid">
-      <article class="card cap tilt reveal"><span class="ico"><svg class="i"><use href="#i-briefcase"/></svg></span><h3>Ownership of product lines</h3><p>I hold stakeholder ownership for HSC 27 and HSC 28 OB, working with academic, content and engineering teams so scheduled content reaches learners on time.</p></article>
-      <article class="card cap tilt reveal" style="--d:.08s"><span class="ico"><svg class="i"><use href="#i-zap"/></svg></span><h3>Automation that saves real time</h3><p>Google Apps Script, Python and platform APIs replaced recurring manual work and removed close to three hours of daily effort.</p></article>
-      <article class="card cap tilt reveal"><span class="ico"><svg class="i"><use href="#i-chart"/></svg></span><h3>Reporting people act on</h3><p>Daily reports reach stakeholders in Google Chat with PDF snapshots, so pending exams, classes, slides and recordings are visible the same day.</p></article>
-      <article class="card cap tilt reveal" style="--d:.08s"><span class="ico"><svg class="i"><use href="#i-users"/></svg></span><h3>Leadership and communication</h3><p>Team lead for national programmes, event organiser and anchor, and a campus representative for national initiatives.</p></article>
+      <article class="card fx cap tilt reveal" style="--cg:var(--g-blue);--cs:rgba(74,139,255,.65)">
+        <span class="cap-num" aria-hidden="true">01</span>
+        <span class="ico gloss"><svg class="i"><use href="#i-briefcase"/></svg></span>
+        <h3>Ownership of product lines</h3>
+        <p>I hold stakeholder ownership for HSC 27 and HSC 28 OB, working with academic, content and engineering teams so scheduled content reaches learners on time.</p>
+        <div class="cap-chips"><span>HSC 27</span><span>HSC 28 OB</span><span>Stakeholders</span></div>
+        <span class="cap-line" aria-hidden="true"></span>
+      </article>
+      <article class="card fx cap tilt reveal" style="--d:.08s;--cg:var(--g-orange);--cs:rgba(255,122,61,.65)">
+        <span class="cap-num" aria-hidden="true">02</span>
+        <span class="ico gloss"><svg class="i"><use href="#i-zap"/></svg></span>
+        <h3>Automation that saves real time</h3>
+        <p>Google Apps Script, Python and platform APIs replaced recurring manual work and removed close to three hours of daily effort.</p>
+        <div class="cap-chips"><span>Apps Script</span><span>Python</span><span>APIs</span></div>
+        <span class="cap-line" aria-hidden="true"></span>
+      </article>
+      <article class="card fx cap tilt reveal" style="--cg:var(--g-green);--cs:rgba(21,191,92,.6)">
+        <span class="cap-num" aria-hidden="true">03</span>
+        <span class="ico gloss"><svg class="i"><use href="#i-chart"/></svg></span>
+        <h3>Reporting people act on</h3>
+        <p>Daily reports reach stakeholders in Google Chat with PDF snapshots, so pending exams, classes, slides and recordings are visible the same day.</p>
+        <div class="cap-chips"><span>Google Chat</span><span>PDF snapshots</span><span>Same day</span></div>
+        <span class="cap-line" aria-hidden="true"></span>
+      </article>
+      <article class="card fx cap tilt reveal" style="--d:.08s;--cg:var(--g-pink);--cs:rgba(255,90,138,.65)">
+        <span class="cap-num" aria-hidden="true">04</span>
+        <span class="ico gloss"><svg class="i"><use href="#i-users"/></svg></span>
+        <h3>Leadership and communication</h3>
+        <p>Team lead for national programmes, event organiser and anchor, and a campus representative for national initiatives.</p>
+        <div class="cap-chips"><span>Team lead</span><span>Anchor</span><span>Ambassador</span></div>
+        <span class="cap-line" aria-hidden="true"></span>
+      </article>
     </div>
   </div>
 </section>
@@ -738,8 +802,14 @@ body{min-height:100vh;min-height:100dvh}
       <p>Programmes I have led, clubs I have served and awards I have received.</p>
     </div>
     <div class="two">
-      <article class="card list-card reveal"><h3><svg class="i"><use href="#i-users"/></svg>Leadership and involvement</h3><div id="roles"></div></article>
-      <article class="card list-card reveal" style="--d:.08s"><h3><svg class="i"><use href="#i-award"/></svg>Awards and honours</h3><div id="honours"></div></article>
+      <article class="card fx list-card reveal">
+        <div class="list-head"><span class="gloss" style="--cg:var(--g-red)"><svg class="i"><use href="#i-users"/></svg></span><h3>Leadership and involvement</h3><span class="count" id="roleCount"></span></div>
+        <div class="rows" id="roles"></div>
+      </article>
+      <article class="card fx list-card reveal" style="--d:.08s">
+        <div class="list-head"><span class="gloss" style="--cg:var(--g-gold);--cs:rgba(255,176,32,.6)"><svg class="i"><use href="#i-award"/></svg></span><h3>Awards and honours</h3><span class="count" id="honourCount"></span></div>
+        <div class="rows" id="honours"></div>
+      </article>
     </div>
   </div>
 </section>
@@ -814,53 +884,46 @@ const CERTS = [
   'v1794634782/IMG_20241114_231534.jpg'
 ].map((p, i) => ({ src: CL + p, cap: 'Certificate ' + (i + 1) }));
 
-/* card colours for projects */
-const THEMES = {
-  blue: 'linear-gradient(160deg,#5ad7ff 0%,#4a8bff 55%,#5d6bff 100%)',
-  orange: 'linear-gradient(160deg,#ffc25a,#ff7a3d 60%,#ff5a3d)',
-  green: 'linear-gradient(160deg,#4cf08f,#15bf5c 60%,#0f9e4b)',
-  red: 'linear-gradient(160deg,#ff6b7f,#ff2a4d 55%,#d6004f)',
-  purple: 'linear-gradient(160deg,#c6a3ff,#8a63ff 60%,#6a4dff)',
-  teal: 'linear-gradient(160deg,#5ff2e0,#17c3b2 60%,#0e9a8d)'
-};
+/* accent colours (defined as CSS variables at the top of the style block) */
+const THEMES = { blue: 'var(--g-blue)', orange: 'var(--g-orange)', green: 'var(--g-green)', red: 'var(--g-red)', purple: 'var(--g-purple)', teal: 'var(--g-teal)', pink: 'var(--g-pink)', gold: 'var(--g-gold)' };
 
 const PROJECTS = [
-  { icon: 'search', code: '4K+', label: 'Audit', theme: 'blue', name: 'Content Completeness Audit and Automation System', org: '10 Minute School', kind: 'Audit and automation',
+  { theme: 'blue', name: 'Content Completeness Audit and Automation System', org: '10 Minute School', kind: 'Audit and automation',
     metric: '4,000+ classes, 43 programs',
     short: 'Checks every class against live platform data and shows what is missing.',
     blurb: 'A self-service audit tool that checks classes against live platform data through the API. It replaced a cross check that used to take about three hours of QAC time every day.',
     points: ['Covers more than 4,000 classes across 43 programs.', 'Gives content teams a listed versus missing breakdown per class, so gaps surface instantly instead of at end of day checks.', 'Supports manual overrides with audit trail logging, so results stay reconcilable with human corrections.'],
     tags: ['Platform API', 'Automation', 'Audit trail', 'Quality assurance'],
     shots: ['v1797229183/Screenshot_2026-12-14_at_12.17.33_PM.png','v1797229184/Screenshot_2026-12-14_at_12.18.11_PM.png','v1797229183/Screenshot_2026-12-14_at_12.18.29_PM.png','v1797229183/Screenshot_2026-12-14_at_12.18.48_PM.png'] },
-  { icon: 'file', code: 'QUIZ', label: 'Apps Script', theme: 'orange', name: 'Quiz Coverage and Automation System', org: '10 Minute School', kind: 'Google Apps Script suite',
+  { theme: 'orange', name: 'Quiz Coverage and Automation System', org: '10 Minute School', kind: 'Google Apps Script suite',
     metric: 'About 4 hrs saved daily',
     short: 'Formats, maps and quality checks thousands of quiz questions.',
     blurb: 'A Google Apps Script suite used to manage and quality check thousands of quiz questions across programs.',
     points: ['Includes a KaTeX formatter and preview, an image uploader, an attribute mapper and automated reporting.', 'A seven day coverage tracker cross checks scheduled classes against question banks and flags gaps and review status in real time.', 'Cut around four hours of daily manual tracking and formatting, saving close to BDT 40,000 a month.'],
     tags: ['Google Apps Script', 'KaTeX', 'Automation', 'Reporting'],
     shots: ['v1794596090/Screenshot_2026-11-14_at_12.51.29_AM.png','v1794596089/Screenshot_2026-11-14_at_12.54.11_AM.png','v1794596090/Screenshot_2026-11-14_at_12.54.23_AM.png'] },
-  { icon: 'monitor', code: 'OPS', label: 'Dashboard', theme: 'green', name: 'Stakeholder Operations Tracker', org: '10 Minute School', kind: 'Real-time dashboard',
+  { theme: 'green', name: 'Stakeholder Operations Tracker', org: '10 Minute School', kind: 'Real-time dashboard',
     metric: 'Synced with Google Sheets',
     short: 'Live view of content production across teams, by date, product and subject.',
     blurb: 'A real-time operations dashboard that tracks content production workflows across teams.',
     points: ['Dynamic filtering by date range, product and subject.', 'Auto recomputed metrics for classes created, exams pending, slides and recordings uploaded, and reschedules.', 'Row level activity tracking across Class Ops, CPD and contributor roles to surface task status and bottlenecks as they happen.'],
     tags: ['Google Sheets', 'Dashboard', 'Operations tracking'],
     shots: ['v1794595461/Screenshot_2026-11-14_at_12.43.13_AM.png','v1794595460/Screenshot_2026-11-14_at_12.44.03_AM.png'] },
-  { icon: 'send', code: 'BOT', label: 'Webhook', theme: 'red', name: 'Automated Daily Reporting Bot', org: '10 Minute School', kind: 'Google Chat webhook',
+  { theme: 'red', name: 'Automated Daily Reporting Bot', org: '10 Minute School', kind: 'Google Chat webhook',
     metric: 'Same day visibility',
     short: 'Pushes a daily status report with a PDF snapshot into Google Chat.',
     blurb: 'A JavaScript bot that pushes daily reports on quiz status, content completeness and exam readiness into Google Chat threads.',
     points: ['Runs through webhook integration, with a PDF snapshot attached to each report.', 'Gives stakeholders same day visibility of pending exams, classes, slides and recordings.', 'Reduced missed and pending ratios across content deliverables.'],
     tags: ['JavaScript', 'Google Chat webhook', 'PDF reports'],
     shots: ['v1794595794/Screenshot_2026-11-14_at_12.49.34_AM.png'] },
-  { icon: 'box', code: '3D', label: 'Simulator', theme: 'purple', name: 'Interactive Physics and Math Simulators', org: '10 Minute School', kind: '3D learning tools',
+  { theme: 'purple', name: 'Interactive Physics and Math Simulators', org: '10 Minute School', kind: '3D learning tools',
     metric: 'Bangla and English',
     short: "Bilingual 3D simulators for Newton's laws, collisions and kinematics.",
     blurb: 'Interactive 3D simulators that help students see Newton\'s laws, collisions and kinematics instead of only reading about them.',
     points: ['Real-time parameter controls with live force and vector visualisation.', 'Bilingual Bangla and English interface.', 'Supports NCTB aligned exam preparation.'],
     tags: ['3D simulation', 'Physics', 'Math', 'NCTB aligned'],
     shots: ['v1794595667/Screenshot_2026-11-14_at_12.47.25_AM.png'] },
-  { icon: 'phone-app', code: 'ML', label: 'Mobile', theme: 'teal', name: 'Fish Image Detection Mobile Application', org: 'Independent project', kind: 'Machine learning apps',
+  { theme: 'teal', name: 'Fish Image Detection Mobile Application', org: 'Independent project', kind: 'Machine learning apps',
     metric: '99.7% accuracy',
     short: 'Two mobile apps running self-trained image models deployed on Hugging Face.',
     blurb: 'Two mobile applications running self-trained machine learning models deployed on Hugging Face.',
@@ -870,10 +933,10 @@ const PROJECTS = [
 ].map((p) => Object.assign(p, { shots: p.shots.map((s) => CL + s) }));
 
 const SKILLS = [
-  { icon: 'users', title: 'Business and Leadership', items: ['Project management','Product management','Enterprise Resource Planning (ERP)','Team leadership','Stakeholder management','Cross-functional collaboration','B2B relationship management','Business communication','Public speaking','Presentation','Event management','Brand representation','Article writing'] },
-  { icon: 'chart', title: 'Analytics and Problem Solving', items: ['Data-driven analysis','Problem solving','Process improvement','Workflow automation','Operations tracking','Reporting and dashboarding','Insight generation','Feature engineering','Pandas','NumPy','Matplotlib','Seaborn'] },
-  { icon: 'wrench', title: 'Tools and Platforms', items: ['G Suite','Google Apps Script','Excel operations','Google Sheets','Jira','Trello','Git','Jupyter Notebook','Google Colab','VS Code','Kaggle','Android Studio','Linux'] },
-  { icon: 'code', title: 'Technical', items: ['Python','JavaScript','HTML','CSS','Back-end development','REST API integration','OpenCV','CNN architectures','LSTM','Tokenization','Language modelling','Sentiment analysis','Self-supervised and semi-supervised learning','Ensemble methods','Ablation studies'] }
+  { icon: 'users', theme: 'red', shadow: 'rgba(255,42,77,.6)', title: 'Business and Leadership', items: ['Project management','Product management','Enterprise Resource Planning (ERP)','Team leadership','Stakeholder management','Cross-functional collaboration','B2B relationship management','Business communication','Public speaking','Presentation','Event management','Brand representation','Article writing'] },
+  { icon: 'chart', theme: 'blue', shadow: 'rgba(74,139,255,.6)', title: 'Analytics and Problem Solving', items: ['Data-driven analysis','Problem solving','Process improvement','Workflow automation','Operations tracking','Reporting and dashboarding','Insight generation','Feature engineering','Pandas','NumPy','Matplotlib','Seaborn'] },
+  { icon: 'wrench', theme: 'orange', shadow: 'rgba(255,122,61,.6)', title: 'Tools and Platforms', items: ['G Suite','Google Apps Script','Excel operations','Google Sheets','Jira','Trello','Git','Jupyter Notebook','Google Colab','VS Code','Kaggle','Android Studio','Linux'] },
+  { icon: 'code', theme: 'green', shadow: 'rgba(21,191,92,.6)', title: 'Technical', items: ['Python','JavaScript','HTML','CSS','Back-end development','REST API integration','OpenCV','CNN architectures','LSTM','Tokenization','Language modelling','Sentiment analysis','Self-supervised and semi-supervised learning','Ensemble methods','Ablation studies'] }
 ];
 const TOOLS = ['Google Apps Script','Python','JavaScript','REST APIs','Google Sheets','Product management','ERP','Jira','Trello','Git','Linux','Pandas','NumPy','OpenCV','Jupyter Notebook','Google Colab','Excel operations','HTML and CSS'];
 
@@ -1058,7 +1121,7 @@ const hintText = fineHover ? 'Hover to see screenshots' : 'Tap to see screenshot
 rail.innerHTML = PROJECTS.map((p, i) =>
   '<div class="pitem" role="listitem">' +
     '<button class="pcard tilt" type="button" data-p="' + i + '" aria-expanded="false" aria-controls="pdetail" style="--tg:' + THEMES[p.theme] + '">' +
-      '<span class="ptile"><span class="ptag">' + esc(p.label) + '</span><b>' + esc(p.code) + '</b><span class="pico">' + ic(p.icon) + '</span></span>' +
+      '<span class="ptile"><img src="' + opt(p.shots[0], 640) + '" data-src="' + p.shots[0] + '" alt="' + esc(p.name) + ' preview" loading="lazy" decoding="async"></span>' +
       '<span class="pbody"><b>' + esc(p.name) + '</b><small>' + esc(p.short) + '</small></span>' +
       '<span class="phint">' + hintText + ic('down') + '</span>' +
     '</button>' +
@@ -1168,8 +1231,10 @@ const filters = $('#filters'), grid = $('#skillGrid');
 filters.innerHTML = '<button class="filter" aria-pressed="true" data-f="all">All</button>' +
   SKILLS.map((s, i) => '<button class="filter" aria-pressed="false" data-f="' + i + '">' + esc(s.title) + '</button>').join('');
 grid.innerHTML = SKILLS.map((s) =>
-  '<article class="card skill-card"><h3>' + ic(s.icon) + esc(s.title) + '</h3><div class="tags">' +
-  s.items.map((t, n) => '<span class="tag" style="--n:' + n + '">' + esc(t) + '</span>').join('') + '</div></article>'
+  '<article class="card fx skill-card" style="--cg:' + THEMES[s.theme] + ';--cs:' + s.shadow + '">' +
+    '<div class="skill-head"><span class="gloss">' + ic(s.icon) + '</span><h3>' + esc(s.title) + '</h3><span class="count">' + s.items.length + ' skills</span></div>' +
+    '<div class="tags">' + s.items.map((t, n) => '<span class="tag" style="--n:' + n + '">' + esc(t) + '</span>').join('') + '</div>' +
+  '</article>'
 ).join('');
 filters.addEventListener('click', (e) => {
   const b = e.target.closest('.filter'); if (!b) return;
@@ -1184,9 +1249,11 @@ filters.addEventListener('click', (e) => {
 
 /* ---------- leadership and honours ---------- */
 $('#roles').innerHTML = ROLES.map((r) =>
-  '<div class="row"><span class="ico">' + ic('users') + '</span><div><strong>' + esc(r[0]) + '</strong><small>' + esc(r[1]) + '</small>' + (r[2] ? '<em>' + esc(r[2]) + '</em>' : '') + '</div></div>').join('');
+  '<div class="row" style="--cg:var(--g-red)"><span class="gloss">' + ic('users') + '</span><div><strong>' + esc(r[0]) + '</strong><small>' + esc(r[1]) + '</small>' + (r[2] ? '<em>' + esc(r[2]) + '</em>' : '') + '</div></div>').join('');
 $('#honours').innerHTML = HONOURS.map((h) =>
-  '<div class="row"><span class="ico">' + ic('award') + '</span><div><strong>' + esc(h[0]) + '</strong><small>' + esc(h[1]) + '</small></div></div>').join('');
+  '<div class="row" style="--cg:var(--g-gold);--cs:rgba(255,176,32,.55)"><span class="gloss">' + ic('award') + '</span><div><strong>' + esc(h[0]) + '</strong><small>' + esc(h[1]) + '</small></div></div>').join('');
+$('#roleCount').textContent = ROLES.length + ' roles';
+$('#honourCount').textContent = HONOURS.length + ' honours';
 
 /* ---------- gallery ---------- */
 const gal = $('#gallery'), LIMIT = 9;
