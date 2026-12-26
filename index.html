@@ -1126,13 +1126,11 @@ if (mq) {
 /* ---------- projects: card rail plus a detail panel that expands below ---------- */
 const rail = $('#prow'), detail = $('#pdetail'), dIn = $('#pdIn');
 let curP = -1, hoverT = null;
-const hintText = 'Click to expand';
 rail.innerHTML = PROJECTS.map((p, i) =>
   '<div class="pitem" role="listitem">' +
     '<button class="pcard tilt" type="button" data-p="' + i + '" aria-expanded="false" aria-controls="pdetail" style="--tg:' + THEMES[p.theme] + '">' +
       '<span class="ptile"><img src="' + opt(p.shots[0], 640) + '" data-src="' + p.shots[0] + '" alt="' + esc(p.name) + ' preview" loading="lazy" decoding="async"></span>' +
       '<span class="pbody"><b>' + esc(p.name) + '</b><small>' + esc(p.short) + '</small></span>' +
-      '<span class="phint">' + hintText + ic('down') + '</span>' +
     '</button>' +
     '<span class="ppill">' + esc(p.metric) + '</span>' +
   '</div>'
