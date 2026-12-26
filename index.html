@@ -14,7 +14,9 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="preconnect" href="https://res.cloudinary.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+<!-- fonts load without blocking the first paint (helps in-app browsers such as LinkedIn) -->
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
+<noscript><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet"></noscript>
 <script>document.documentElement.classList.add('js')</script>
 <style>
 :root{
@@ -895,6 +897,13 @@ const PROJECTS = [
     points: ['Covers more than 4,000 classes across 43 programs.', 'Gives content teams a listed versus missing breakdown per class, so gaps surface instantly instead of at end of day checks.', 'Supports manual overrides with audit trail logging, so results stay reconcilable with human corrections.'],
     tags: ['Platform API', 'Automation', 'Audit trail', 'Quality assurance'],
     shots: ['v1797229183/Screenshot_2026-12-14_at_12.17.33_PM.png','v1797229184/Screenshot_2026-12-14_at_12.18.11_PM.png','v1797229183/Screenshot_2026-12-14_at_12.18.29_PM.png','v1797229183/Screenshot_2026-12-14_at_12.18.48_PM.png'] },
+  { theme: 'gold', name: 'CQ Document Studio', org: '10 Minute School', kind: 'Browser-based document tool',
+    metric: 'DOCX and PDF merging',
+    short: 'Merges question papers, numbers them automatically and lets you edit before download.',
+    blurb: 'A browser-based document automation tool designed to simplify question paper preparation. It merges multiple Word files, automatically arranges question numbers and sections, and allows users to preview, edit or remove questions before downloading. It also combines PDF files while keeping their original layout intact, reducing manual formatting and preparation time.',
+    points: ['Automated question numbering and section management', 'Interactive document preview, editing and question removal', 'PDF merging and automatic file naming'],
+    tags: ['Document Automation', 'DOCX', 'PDF', 'Browser-Based Processing'],
+    shots: ['v1798316032/Screenshot_2026-12-27_at_2.11.56_AM.png','v1798316031/Screenshot_2026-12-27_at_2.13.20_AM.png','v1798316031/Screenshot_2026-12-27_at_2.12.11_AM.png'] },
   { theme: 'orange', name: 'Quiz Coverage and Automation System', org: '10 Minute School', kind: 'Google Apps Script suite',
     metric: 'About 4 hrs saved daily',
     short: 'Formats, maps and quality checks thousands of quiz questions.',
@@ -1117,7 +1126,7 @@ if (mq) {
 /* ---------- projects: card rail plus a detail panel that expands below ---------- */
 const rail = $('#prow'), detail = $('#pdetail'), dIn = $('#pdIn');
 let curP = -1, hoverT = null;
-const hintText = fineHover ? 'Hover to see screenshots' : 'Tap to see screenshots';
+const hintText = 'Click to expand';
 rail.innerHTML = PROJECTS.map((p, i) =>
   '<div class="pitem" role="listitem">' +
     '<button class="pcard tilt" type="button" data-p="' + i + '" aria-expanded="false" aria-controls="pdetail" style="--tg:' + THEMES[p.theme] + '">' +
